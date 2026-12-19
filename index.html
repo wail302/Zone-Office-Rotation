@@ -58,6 +58,614 @@ label.chk{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:1
 .focus h3{margin:4px 0 0;font-size:18px}
 .grp{margin-top:12px}
 .grp h4{margin:0 0 6px;font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.06em}
+.office-summary{margin-top:16px;padding:14px;border:1px solid #BFE3CD;border-radius:12px;background:#F2FAF5}
+.office-summary-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.office-summary h4{margin:0;font-size:14px;color:#0C5B43}
+.office-count{font-size:13px;font-weight:700;color:#0C5B43;white-space:nowrap}
+.office-empty{color:var(--muted);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:#F1F2EE}
+.chip.s-I{background:#E2F3EA;color:#0C5B43;border-color:#BFE3CD}
+.chip.s-R{background:#E3F4FB;color:#0A6B8F;border-color:#BCE4F5}
+.chip.s-L{background:#F5E9D2;color:#7A5418;border-color:#EBD3A6}
+.chip.s-H{background:var(--sand);color:#5C4E14;border-color:#DCD58F}
+.chip.s-U{background:#FBE3E3;color:#9B2C2C;border-color:#F2C2C2}
+.chip.s-M{background:#EEF0EF;color:#7C8783;text-decoration:line-through}
+.chip.s-blank{background:transparent;color:var(--muted);border-style:dashed}
+.lg.s-I{background:var(--forest);color:#fff}.lg.s-R{background:#E3F4FB;color:#0A6B8F}.lg.s-L{background:#F5E9D2;color:#7A5418}
+.lg.s-H{background:var(--sand);color:#5C4E14}.lg.s-U{background:#FBE3E3;color:#9B2C2C}.lg.s-M{background:#EEF0EF;color:#7C8783}.lg.s-blank{background:transparent;border:1px dashed #bfc7c3;color:var(--muted)}
+.gridcard{padding:0;overflow:hidden}
+.gridwrap{max-height:66vh;overflow:auto;position:relative;background:#fff}
+.mobile-days{display:none}
+table{border-collapse:separate;border-spacing:0}
+th,td{border-bottom:1px solid #EEEBDD;border-right:1px solid #F1EFE3;padding:0;background:#fff}
+thead th{position:sticky;top:0;z-index:3}
+thead tr:first-child th{height:34px;background:var(--deep);color:#fff;font-size:12px;font-weight:600;white-space:nowrap;padding:0 8px}
+thead tr:nth-child(2) th{top:34px}
+th.dh{background:#FAFAF5;min-width:62px;padding:6px 0;text-align:center;color:var(--muted);cursor:pointer}
+.dw{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.dn{display:block;font-size:13px;font-weight:700;color:var(--ink)}
+th.dh.is-proj .dn::after{content:" P";font-size:9px;color:var(--gold)}
+th.dh.is-today{background:var(--sea)}
+th.dh.is-today .dw,th.dh.is-today .dn{color:#fff}
+th.dh.is-sel{box-shadow:inset 0 -3px 0 var(--gold)}
+.c-name{position:sticky;left:0;z-index:2;min-width:240px;max-width:240px;text-align:left;padding:8px 12px}
+thead .c-name{z-index:5;background:var(--deep);color:#fff;vertical-align:middle}
+tbody .c-name{background:#fff}
+.nm{font-weight:600;font-size:13px}
+.nt{font-size:11px;color:var(--muted);margin-top:2px}
+td.cell{min-width:62px;height:42px;text-align:center;font-size:11px;cursor:pointer;user-select:none;transition:filter .15s}
+td.cell:hover{filter:brightness(.94)}
+td.s-I{background:var(--forest);color:#fff;font-weight:700}
+td.s-R{background:#E3F4FB;color:#0A6B8F}
+td.s-L{background:#F5E9D2;color:#7A5418;font-weight:600}
+td.s-H{background:var(--sand);color:#5C4E14;font-weight:600}
+td.s-U{background:#FBE3E3;color:#9B2C2C}
+td.s-M{background:#EEF0EF;color:#7C8783;text-decoration:line-through}
+td.s-blank{color:#9AA5A0}
+td.s-na{color:#D5DBD8}
+td.is-today{box-shadow:inset 2px 0 var(--sea),inset -2px 0 var(--sea)}
+td.is-proj{font-style:italic;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,0) 0 7px,rgba(255,255,255,.28) 7px 9px)}
+td.is-edited{box-shadow:inset 0 0 0 2px var(--gold)}
+.editing td.cell:hover{outline:2px solid var(--gold);outline-offset:-2px;filter:none}
+.editing td.cell{cursor:cell}
+tfoot td{background:#F7F7F0;font-size:12px;font-weight:700;text-align:center;padding:8px 0}
+tfoot td.c-name{text-align:left;padding-left:12px;background:#F7F7F0;color:var(--ink);font-size:12px}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:10px;box-shadow:var(--sh);font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:9}
+#toast.show{opacity:1}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:4px 8px 24px;line-height:1.6}
+@media(max-width:820px){
+  main{grid-template-columns:minmax(0,1fr)}
+  .hero{grid-template-columns:minmax(0,1fr);min-width:0}
+  .hero>*{min-width:0}
+  .hero .kpis{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+  .kpi{min-width:0}
+  header{padding:14px 16px}
+  main{padding:12px;gap:12px}
+  .brand{gap:10px}
+  .logo{width:40px;height:40px}
+  h1{font-size:18px}
+  .sub{font-size:12px}
+  .clock{text-align:left}
+  #clock{font-size:21px}
+  .live{justify-content:flex-start}
+  .card{padding:14px}
+  .hero h2{font-size:20px}
+  .toolbar{align-items:flex-start}
+  .monthnav,.tools{width:100%}
+  .monthnav input[type=month]{flex:1;min-width:150px}
+  .tools input[type=search]{flex:1;min-width:140px}
+  .gridwrap{max-height:62vh;-webkit-overflow-scrolling:touch}
+  .c-name{min-width:170px;max-width:170px}
+  th.dh,td.cell{min-width:58px}
+}
+@media(max-width:480px){
+  header{align-items:flex-start}
+  .clock{width:100%;display:flex;align-items:center;justify-content:space-between}
+  .kpis{gap:8px}
+  .kpi{padding:11px}
+  .kpi b{font-size:23px}
+  .btn{padding:8px 10px}
+  .tools{gap:6px}
+  .tools .btn,.tools label{min-height:38px}
+  .tools input[type=search]{width:100%}
+  .legend{gap:4px}
+  .lg{padding:4px 7px}
+  .c-name{min-width:150px;max-width:150px;padding:8px}
+  th.dh,td.cell{min-width:54px}
+  #toast{bottom:12px}
+}
+@media(max-width:700px){
+  .mobile-days{display:block;padding:12px 12px 0}
+  .mobile-days-label{font-size:11px;font-weight:700;color:var(--muted);margin:0 0 7px 2px}
+  .mobile-days-list{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;-webkit-overflow-scrolling:touch}
+  .mobile-day{flex:0 0 52px;min-height:54px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px;cursor:pointer}
+  .mobile-day span:first-child{font-size:10px;text-transform:uppercase;color:var(--muted)}
+  .mobile-day span:last-child{font-size:16px;font-weight:700}
+  .mobile-day.is-selected{background:var(--forest);border-color:var(--forest);color:#fff}
+  .mobile-day.is-selected span:first-child{color:#d9f1e4}
+  .mobile-day.is-today:not(.is-selected){box-shadow:inset 0 0 0 2px var(--sea)}
+  .mobile-day.is-proj span:last-child::after{content:" P";font-size:9px;color:var(--gold)}
+  .gridwrap{max-height:none;overflow-x:hidden;overflow-y:visible}
+  #grid{width:100%;table-layout:fixed}
+  #grid thead tr:first-child th:not(.c-name){display:none}
+  #grid thead tr:nth-child(2) th{top:0}
+  #grid .c-name{width:58%;min-width:0;max-width:none;padding:8px}
+  #grid .nt{display:none}
+  #grid td.cell{width:42%;min-width:0;height:48px;font-size:13px;font-weight:600}
+  #grid tfoot td:not(.c-name){font-size:11px}
+}
+@media(min-width:1101px){
+  .schedule-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+  .schedule-layout .gridcard{grid-column:1;grid-row:1}
+  .schedule-layout .focus{grid-column:2;grid-row:1;position:sticky;top:14px}
+}
+@media(max-width:1100px){
+  .schedule-layout{display:flex;flex-direction:column;gap:12px}
+  .schedule-layout .focus,.schedule-layout .gridcard{width:100%;position:static}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">PB</div>
+    <div>
+      <h1>Zone Office Rotation</h1>
+      <div class="sub">Applications Team · Principal Buyer</div>
+    </div>
+  </div>
+  <div class="clock">
+    <div id="clock">--:--:--</div>
+    <div class="live"><span class="dot"></span>Auto-updating</div>
+  </div>
+</header>
+
+<main>
+  <section class="card hero" id="hero"></section>
+
+  <section class="card toolbar">
+    <div class="monthnav">
+      <button class="btn" data-act="prev" title="Previous month">‹</button>
+      <input type="month" id="monthInput">
+      <button class="btn" data-act="next" title="Next month">›</button>
+      <button class="btn" data-act="today">Today</button>
+    </div>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Search name…">
+      <label class="chk"><input type="checkbox" id="follow" checked> Auto-follow today</label>
+      <button class="btn" data-act="edit" id="editBtn">✎ Edit</button>
+      <button class="btn" data-act="export">⤓ Export CSV</button>
+      <button class="btn" data-act="upload">⬆ Upload schedule</button>
+      <button class="btn primary" data-act="download">⬇ Download updated file</button>
+      <input type="file" id="fileIn" accept=".xlsx,.xls,.html" hidden>
+    </div>
+    <div class="addbar" id="addbar" hidden>
+      <input type="text" id="newName" placeholder="New team member name">
+      <button class="btn primary" data-act="add">+ Add member</button>
+      <span class="hint">Click a cell to cycle its status. Edits last until you reload, so export CSV to keep them.</span>
+    </div>
+  </section>
+
+  <section class="legend" id="legend"></section>
+  <div class="schedule-layout">
+    <section class="card focus" id="focus"></section>
+    <section class="card gridcard"><div class="mobile-days" id="mobileDays"></div><div class="gridwrap" id="wrap"><table id="grid"></table></div></section>
+  </div>
+
+  <footer>
+    Dec 20, 2026 – Feb 28, 2027 is the schedule from your file. Every later week repeats that 10-week pattern automatically
+    (gold “P” / italic = looped), so any month, now or in 2027 and beyond, shows the rotation.
+    Holiday, Leave and Unavailable don’t repeat, so those cells show blank. Moved people stay moved.
+  </footer>
+</main>
+<div id="toast"></div>
+
+<script>
+/* ---------- source data (from the Excel file) ----------
+   codes = one status per working day (Sun–Thu) from START to SRC_END, in order:
+   I In Office · R Remote · L On Leave · H Holiday · U Unavailable · M Moved · N Not joined · '' Not set */
+const START = '2026-12-20', SRC_END = '2027-02-28';
+const SEED = [{"name": "Shadath Mohammed", "note": "Fixed: Sun, Tue, Wed every week", "codes": ["I", "R", "I", "I", "R", "I", "R", "I", "I", "R", "I", "R", "I", "I", "R", "I", "R", "I", "I", "R", "I", "R", "I", "I", "R", "I", "R", "I", "I", "R", "I", "R", "I", "I", "R", "I", "R", "I", "I", "R", "I", "R", "I", "I", "R", "I", "H", "I", "I", "R", "I"]}, {"name": "Hosny Ashry Abdelrahman", "note": "Standard rotation", "codes": ["R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "H", "R", "R", "R", "R"]}, {"name": "Sarah Obaid Alojairi", "note": "Standard rotation", "codes": ["R", "R", "R", "R", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "H", "R", "R", "I", "I"]}, {"name": "Maha Fahad Aldayel", "note": "On leave Dec 20–28, 2026", "codes": ["L", "L", "L", "L", "L", "L", "L", "R", "I", "I", "R", "R", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "H", "I", "I", "R", "R"]}, {"name": "Tahany Fihan Al-Otaibi", "note": "Standard rotation", "codes": ["R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "R", "R", "H", "I", "I", "R", "R"]}, {"name": "Ali Ibrahim Morsy", "note": "On leave through Dec 31, 2026", "codes": ["L", "L", "L", "L", "L", "L", "L", "L", "L", "L", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "R", "R", "I", "I", "H", "R", "R", "R", "R"]}, {"name": "Sara Abdulaziz AlAiban", "note": "Moving to another team on Jan 1, 2027", "codes": ["I", "I", "R", "R", "I", "I", "R", "R", "I", "I", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "H", "M", "M", "M", "M"]}, {"name": "Yara Abdulelah AlEban", "note": "Moving to another team on Jan 1, 2027", "codes": ["R", "R", "R", "R", "I", "I", "I", "I", "R", "R", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "M", "H", "M", "M", "M", "M"]}, {"name": "GDP 1 (Tentative)", "note": "Tentative until real name is confirmed", "codes": ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "R", "R", "I", "I", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "H", "R", "R", "R", "R"]}, {"name": "GDP 2 (Tentative)", "note": "Tentative until real name is confirmed", "codes": ["N", "N", "N", "N", "N", "N", "N", "N", "N", "N", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "I", "I", "R", "R", "H", "R", "R", "I", "I"]}, {"name": "Wael O. Alanzi", "note": "Standard rotation", "codes": ["R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "R", "R", "I", "I", "H", "R", "R", "R", "R"]}, {"name": "Wasan Mohammed Alqahtani", "note": "On leave Jan 10–14, 2027", "codes": ["I", "I", "R", "R", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "L", "L", "L", "L", "L", "I", "I", "R", "R", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "R", "R", "R", "R", "I", "I", "R", "R", "R", "R", "H", "R", "R", "R", "R"]}];
+const SAVED_OVERRIDES = {};
+
+const STATUS = {
+  I:{label:'In Office',  short:'In Office', cls:'s-I'},
+  R:{label:'Remote',     short:'Remote',    cls:'s-R'},
+  L:{label:'On Leave',   short:'On Leave',  cls:'s-L'},
+  H:{label:'Holiday',    short:'Holiday',   cls:'s-H'},
+  U:{label:'Unavailable',short:'Unavail.',  cls:'s-U'},
+  '':{label:'Not set',   short:'—',         cls:'s-blank'},
+  M:{label:'Moved',      short:'Moved',     cls:'s-M'},
+  N:{label:'Not joined', short:'—',         cls:'s-na'}
+};
+const EDIT_CYCLE = ['I','R','L','H','U',''];
+const GROUPS = ['I','R','L','H','U','','M','N'];
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2,'0');
+const toIso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const fromIso = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const todayIso = () => toIso(new Date());
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const longDate = iso => fromIso(iso).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const shortDate = iso => fromIso(iso).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const dayNum = iso => fromIso(iso).getDate();
+const monthKey = iso => iso.slice(0,7);
+const sundayOf = iso => { const d = fromIso(iso); d.setDate(d.getDate() - d.getDay()); return toIso(d); };
+const daysBetween = (a,b) => Math.round((fromIso(b) - fromIso(a)) / 864e5);
+const mod = (a,n) => ((a % n) + n) % n;
+const isSrc = iso => iso >= START && iso <= SRC_END;
+const isWorking = iso => fromIso(iso).getDay() <= 4;
+
+/* source day list (51 working days) → index for each date */
+const SRC_IDX = {};
+{ let i = 0; for (let d = fromIso(START); toIso(d) <= SRC_END; d.setDate(d.getDate()+1)) if (d.getDay() <= 4) SRC_IDX[toIso(d)] = i++; }
+
+/* ---------- people & overrides ---------- */
+const people = SEED.map((s,i) => ({ id:'p'+i, name:s.name, note:s.note, codes:s.codes.slice(), moved:s.codes.includes('M') }));
+const overrides = {...SAVED_OVERRIDES};   // `${id}|${iso}` → code, set by Edit mode (kept in memory)
+const state = { month: null, selected: null, edit: false, follow: true, q: '', lastToday: todayIso() };
+
+/* The loop: any date outside the source range repeats the 10-week pattern.
+   week index w counts 7-day blocks from START (negative before START), position = (w mod 10)*5 + weekday */
+function codeFor(p, iso){
+  const o = overrides[p.id + '|' + iso];
+  if (o !== undefined) return o;
+  if (isSrc(iso)) return p.codes[SRC_IDX[iso]] ?? '';
+  if (p.moved) return 'M';
+  const w = Math.floor(daysBetween(START, iso) / 7);
+  const t = p.codes[mod(w,10) * 5 + fromIso(iso).getDay()];
+  if (t === undefined || t === '' || t === 'L' || t === 'H' || t === 'U' || t === 'N') return '';
+  return t;
+}
+const loopWeek = iso => mod(Math.floor(daysBetween(START, iso) / 7), 10) + 1;
+
+function monthDays(ym){
+  const [y,m] = ym.split('-').map(Number), out = [];
+  for (let d = new Date(y, m-1, 1); d.getMonth() === m-1; d.setDate(d.getDate()+1)) if (d.getDay() <= 4) out.push(toIso(d));
+  return out;
+}
+function nextWorking(iso){
+  const d = fromIso(iso);
+  while (d.getDay() === 5 || d.getDay() === 6) d.setDate(d.getDate()+1);
+  return toIso(d);
+}
+function tally(iso){
+  const g = {}; GROUPS.forEach(k => g[k] = []);
+  people.forEach(p => { const c = codeFor(p, iso); (g[c] || g['']).push(p); });
+  return g;
+}
+const kpi = (cls,n,label) => `<div class="kpi ${cls}"><b>${n}</b><span>${label}</span></div>`;
+function groupsHtml(g, exclude = []){
+  let html = GROUPS.filter(k => k !== 'N' && !exclude.includes(k) && g[k].length).map(k =>
+    `<div class="grp"><h4>${STATUS[k].label} · ${g[k].length}</h4><div class="chips">` +
+    g[k].map(p => `<span class="chip ${STATUS[k].cls}">${esc(p.name)}</span>`).join('') + `</div></div>`).join('');
+  if (g.N.length) html += `<div class="grp"><h4>Not joined yet</h4><div class="chips">` + g.N.map(p => `<span class="chip s-blank">${esc(p.name)}</span>`).join('') + `</div></div>`;
+  return html;
+}
+
+/* ---------- render ---------- */
+function renderHero(){
+  const t = todayIso(), target = nextWorking(t);
+  const eyebrow = target === t ? 'Today' : (fromIso(t).getDay() >= 5 ? 'Weekend · next working day' : 'Next working day');
+  const g = tally(target);
+  const active = people.length - g.M.length - g.N.length;
+  $('#hero').innerHTML =
+    `<div>
+       <div class="eyebrow">${eyebrow} <span class="pill ${isSrc(target)?'':'proj'}">${isSrc(target)?'Source schedule':'Looped · week '+loopWeek(target)}</span></div>
+       <h2>${longDate(target)}</h2>
+       <p>${g.I.length} of ${active} team members in the office · ${g.R.length} remote${g.L.length?` · ${g.L.length} on leave`:''}</p>
+     </div>
+     <div class="kpis">${kpi('i',g.I.length,'In office')}${kpi('r',g.R.length,'Remote')}${kpi('l',g.L.length,'On leave')}${kpi('',g[''].length,'Not set')}</div>`;
+}
+function renderFocus(){
+  const iso = state.selected;
+  const g = tally(iso);
+  const officeLabel = iso === todayIso() ? 'In office today' : 'In office on this day';
+  $('#focus').innerHTML =
+    `<div class="focus-head">
+       <div><div class="eyebrow">Day detail ${isSrc(iso)?'':'<span class="pill proj">Looped</span>'}</div>
+       <h3>${longDate(iso)}</h3></div>
+       <button class="btn" data-act="today">Jump to today</button>
+     </div>
+     <section class="office-summary" aria-label="${officeLabel}">
+       <div class="office-summary-head"><h4>${officeLabel} · who is scheduled</h4><span class="office-count">${g.I.length} ${g.I.length===1?'person':'people'}</span></div>
+       <div class="chips">${g.I.length ? g.I.map(p => `<span class="chip s-I">${esc(p.name)}</span>`).join('') : '<span class="office-empty">No team members are scheduled in the office.</span>'}</div>
+     </section>
+     ${groupsHtml(g,['I'])}`;
+}
+function renderGrid(){
+  const days = monthDays(state.month);
+  const isMobile = window.matchMedia('(max-width:700px)').matches;
+  const visibleDays = isMobile && days.includes(state.selected) ? [state.selected] : days;
+  const today = todayIso();
+  const weeks = [];
+  visibleDays.forEach(d => { const s = sundayOf(d); let w = weeks[weeks.length-1]; if (!w || w.s !== s) { w = {s, days:[]}; weeks.push(w); } w.days.push(d); });
+  const head1 = `<tr><th class="c-name" rowspan="2">Team member</th>` + weeks.map(w => {
+    const first = w.days[0], wk = Math.floor(daysBetween(START, first)/7) + 1;
+    const label = isSrc(first) ? `Week ${wk}` : `Week ${wk} · loop wk ${loopWeek(first)}`;
+    return `<th colspan="${w.days.length}">${label} · ${dayNum(first)}–${dayNum(w.days.at(-1))} ${MON[fromIso(first).getMonth()]}</th>`;
+  }).join('') + `</tr>`;
+  const head2 = `<tr>` + visibleDays.map(d => {
+    const f = fromIso(d);
+    const cls = ['dh', d===today?'is-today':'', d===state.selected?'is-sel':'', isSrc(d)?'':'is-proj'].join(' ');
+    return `<th class="${cls}" data-day="${d}" title="${longDate(d)}"><span class="dw">${DOW[f.getDay()]}</span><span class="dn">${f.getDate()}</span></th>`;
+  }).join('') + `</tr>`;
+
+  const q = state.q.trim().toLowerCase();
+  const rows = people.filter(p => !q || p.name.toLowerCase().includes(q)).map(p =>
+    `<tr><td class="c-name"><div class="nm">${esc(p.name)}</div><div class="nt">${esc(p.note)}</div></td>` +
+    visibleDays.map(d => {
+      const code = codeFor(p, d), s = STATUS[code] || STATUS[''];
+      const cls = ['cell', s.cls, d===today?'is-today':'', isSrc(d)?'':'is-proj', overrides[p.id+'|'+d] !== undefined ? 'is-edited' : ''].join(' ');
+      return `<td class="${cls}" data-id="${p.id}" data-iso="${d}" title="${esc(p.name)} · ${shortDate(d)} · ${s.label}">${s.short}</td>`;
+    }).join('') + `</tr>`).join('');
+
+  const foot = (label, code) => `<tr><td class="c-name">${label}</td>` + visibleDays.map(d => `<td>${tally(d)[code].length}</td>`).join('') + `</tr>`;
+  $('#grid').innerHTML =
+    `<thead>${head1}${head2}</thead>
+     <tbody>${rows || `<tr><td class="empty" colspan="${visibleDays.length+1}">No matching team members</td></tr>`}</tbody>
+     <tfoot>${foot('In office','I')}${foot('Remote','R')}</tfoot>`;
+  $('#mobileDays').innerHTML = `<div class="mobile-days-label">Choose a working day</div><div class="mobile-days-list">${days.map(d => {
+    const f = fromIso(d), cls = ['mobile-day',d===state.selected?'is-selected':'',d===today?'is-today':'',isSrc(d)?'':'is-proj'].join(' ');
+    return `<button type="button" class="${cls}" data-mobile-day="${d}" aria-pressed="${d===state.selected}" aria-label="${longDate(d)}"><span>${DOW[f.getDay()]}</span><span>${f.getDate()}</span></button>`;
+  }).join('')}</div>`;
+  if (isMobile) $('#mobileDays .is-selected')?.scrollIntoView({block:'nearest',inline:'center'});
+}
+function renderLegend(){
+  $('#legend').innerHTML = GROUPS.filter(k => k!=='N').map(k => `<span class="lg ${STATUS[k].cls}">${STATUS[k].label}</span>`).join('') +
+    `<span class="note">Italic / “P” = looped (repeats the Dec 20 – Feb 28 pattern)</span>`;
+}
+function renderAll(scroll = true){
+  $('#monthInput').value = state.month;
+  renderHero(); renderFocus(); renderGrid(); renderLegend();
+  $('#editBtn').classList.toggle('on', state.edit);
+  $('#editBtn').textContent = state.edit ? '✔ Editing' : '✎ Edit';
+  $('#addbar').hidden = !state.edit;
+  $('#wrap').classList.toggle('editing', state.edit);
+  if (scroll) scrollToFocus();
+}
+function scrollToFocus(){
+  const el = document.querySelector('#grid th.is-sel') || document.querySelector('#grid th.is-today');
+  const wrap = $('#wrap');
+  if (!el) return;
+  const r = el.getBoundingClientRect(), w = wrap.getBoundingClientRect(), nameW = 240;
+  wrap.scrollLeft += (r.left + r.width/2) - (w.left + nameW + (w.width - nameW)/2);
+}
+
+/* ---------- navigation ---------- */
+function shiftMonth(n){
+  const [y,m] = state.month.split('-').map(Number);
+  const d = new Date(y, m-1+n, 1);
+  setMonth(`${d.getFullYear()}-${pad(d.getMonth()+1)}`);
+}
+function setMonth(ym){
+  state.month = ym;
+  const days = monthDays(ym);
+  if (!days.includes(state.selected)) state.selected = days[0];
+  renderAll();
+}
+function goToday(){
+  state.selected = nextWorking(todayIso());
+  state.month = monthKey(state.selected);
+  renderAll();
+}
+
+/* ---------- edit ---------- */
+function cycleCell(id, iso){
+  const p = people.find(x => x.id === id); if (!p) return;
+  const k = EDIT_CYCLE.indexOf(codeFor(p, iso));
+  overrides[id + '|' + iso] = EDIT_CYCLE[(k + 1) % EDIT_CYCLE.length];
+  renderAll(false);
+}
+function addMember(){
+  const name = $('#newName').value.trim();
+  if (!name) return;
+  people.push({ id:'n'+Date.now(), name, note:'New member', codes:[], moved:false });
+  $('#newName').value = '';
+  renderAll(false);
+}
+
+/* ---------- export (current month) ---------- */
+function exportCsv(){
+  const q = v => `"${String(v ?? '').replace(/"/g,'""')}"`;
+  const days = monthDays(state.month);
+  const lines = [['Team Member','Notes', ...days.map(d => fromIso(d).toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}))].map(q).join(',')];
+  people.forEach(p => lines.push([p.name, p.note, ...days.map(d => { const c = codeFor(p,d); return (c==='' || c==='N') ? '' : STATUS[c].label; })].map(q).join(',')));
+  const blob = new Blob(['\uFEFF' + lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = `zone_office_rotation_${state.month}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const mobileDay = e.target.closest('[data-mobile-day]');
+  if (mobileDay) { state.selected = mobileDay.dataset.mobileDay; renderAll(false); return; }
+  const a = e.target.closest('[data-act]');
+  if (a) {
+    switch (a.dataset.act) {
+      case 'prev': shiftMonth(-1); break;
+      case 'next': shiftMonth(1); break;
+      case 'today': goToday(); break;
+      case 'edit': state.edit = !state.edit; renderAll(false); break;
+      case 'export': exportCsv(); break;
+      case 'add': addMember(); break;
+      case 'upload': $('#fileIn').click(); break;
+      case 'download': downloadFile(); break;
+    }
+    return;
+  }
+  const cell = e.target.closest('td.cell');
+  if (cell) {
+    state.selected = cell.dataset.iso;
+    if (state.edit) cycleCell(cell.dataset.id, cell.dataset.iso); else renderAll(false);
+    return;
+  }
+  const th = e.target.closest('th.dh');
+  if (th) { state.selected = th.dataset.day; renderAll(false); }
+});
+$('#monthInput').addEventListener('change', e => { if (e.target.value) setMonth(e.target.value); });
+$('#q').addEventListener('input', e => { state.q = e.target.value; renderGrid(); });
+$('#follow').addEventListener('change', e => { state.follow = e.target.checked; });
+$('#newName').addEventListener('keydown', e => { if (e.key === 'Enter') addMember(); });
+const mobileLayout = window.matchMedia('(max-width:700px)');
+if (mobileLayout.addEventListener) mobileLayout.addEventListener('change', renderGrid);
+else if (mobileLayout.addListener) mobileLayout.addListener(renderGrid);
+
+/* ---------- auto-update: clock + midnight rollover ---------- */
+function tick(){
+  $('#clock').textContent = new Date().toLocaleTimeString('en-US', {
+    hour:'numeric', minute:'2-digit', second:'2-digit', hour12:true
+  });
+  const t = todayIso();
+  if (t !== state.lastToday) {
+    state.lastToday = t;
+    if (state.follow) { state.selected = nextWorking(t); state.month = monthKey(state.selected); }
+    renderAll();
+  }
+}
+document.addEventListener('visibilitychange', tick);
+
+
+/* ---------- download & upload ---------- */
+const SRC_DAY_LIST = Object.keys(SRC_IDX).sort((a,b) => SRC_IDX[a] - SRC_IDX[b]);
+const MAP_IN = {'In Office':'I','Remote':'R','On Leave':'L','Holiday':'H','Moved':'M','Unavail.':'U','Unavailable':'U','-':'N','Not set':'','Not joined':'N'};
+let toastTimer;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 4000);
+}
+function saveBlob(blob, name){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function downloadFile(){
+  const seed = people.map(p => ({ name: p.name, note: p.note, codes: SRC_DAY_LIST.map(d => codeFor(p, d)) }));
+  const srcSet = new Set(SRC_DAY_LIST), ovr = {};
+  Object.keys(overrides).forEach(k => {
+    const [id, iso] = k.split('|');
+    const idx = people.findIndex(p => p.id === id);
+    if (idx >= 0 && !srcSet.has(iso)) ovr[`p${idx}|${iso}`] = overrides[k];
+  });
+  let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  html = html.replace(/const SEED = [\s\S]*?\];\n/, () => 'const SEED = ' + JSON.stringify(seed) + ';\n');
+  html = html.replace(/const SAVED_OVERRIDES = [\s\S]*?\};\n/, () => 'const SAVED_OVERRIDES = ' + JSON.stringify(ovr) + ';\n');
+  saveBlob(new Blob([html], {type:'text/html;charset=utf-8'}), `zone_office_rotation_${todayIso()}.html`);
+  toast('Downloaded. Replace index.html on GitHub with this file to update the live site.');
+}
+function parseExcelRows(rows){
+  const hdr = rows.findIndex(r => r && String(r[0] ?? '').trim() === 'Team Member');
+  if (hdr < 0) throw new Error('Could not find the "Team Member" header row. Use the same layout as the schedule file.');
+  const out = [];
+  for (let r = hdr + 2; r < rows.length; r++) {
+    const row = rows[r] || [];
+    const name = row[0] == null ? '' : String(row[0]).trim();
+    if (!name) continue;
+    if (/^(DAILY|Legend|Team Member)/i.test(name)) break;
+    const codes = [];
+    for (let c = 2; c < 2 + SRC_DAY_LIST.length; c++) {
+      const v = row[c] == null ? '' : String(row[c]).trim();
+      if (v === '') { codes.push(''); continue; }
+      if (!(v in MAP_IN)) throw new Error(`Unknown status "${v}" for ${name}`);
+      codes.push(MAP_IN[v]);
+    }
+    out.push({ name, note: row[1] == null ? '' : String(row[1]), codes });
+  }
+  if (!out.length) throw new Error('No team members found in that file.');
+  return out;
+}
+function applySeed(seed, ovr){
+  if (!Array.isArray(seed) || !seed.length) throw new Error('No team members found in that file.');
+  seed.forEach(s => {
+    if (!s || typeof s.name !== 'string' || !Array.isArray(s.codes) || s.codes.length !== SRC_DAY_LIST.length)
+      throw new Error(`Each person needs ${SRC_DAY_LIST.length} day codes.`);
+  });
+  people.length = 0;
+  seed.forEach((s,i) => people.push({ id:'p'+i, name:s.name, note:s.note || '', codes:s.codes.slice(), moved:s.codes.includes('M') }));
+  Object.keys(overrides).forEach(k => delete overrides[k]);
+  Object.assign(overrides, ovr || {});
+  renderAll(false);
+}
+async function handleFile(file){
+  try {
+    if (/\.html?$/i.test(file.name)) {
+      const text = await file.text();
+      const m1 = text.match(/const SEED = ([\s\S]*?)\];\n/);
+      const m2 = text.match(/const SAVED_OVERRIDES = ([\s\S]*?)\};\n/);
+      if (!m1) throw new Error('That HTML file is not a schedule file.');
+      applySeed(JSON.parse(m1[1] + ']'), m2 ? JSON.parse(m2[1] + '}') : {});
+    } else {
+      if (typeof XLSX === 'undefined') throw new Error('Excel reading needs internet access. Upload the saved .html file instead.');
+      const wb = XLSX.read(await file.arrayBuffer(), {type:'array'});
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {header:1, defval:null});
+      applySeed(parseExcelRows(rows), {});
+    }
+    toast(`Loaded ${people.length} team members. Download the updated file to keep this.`);
+  } catch (err) {
+    toast(err.message || 'Could not read that file.');
+  }
+}
+$('#fileIn').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (f) handleFile(f);
+  e.target.value = '';
+});
+
+/* ---------- start ---------- */
+state.selected = nextWorking(todayIso());
+state.month = monthKey(state.selected);
+renderAll();
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zone Office Rotation · Applications Team</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--forest:#028164;--deep:#193F35;--vibrant:#23AB4B;--sand:#EBE7AE;--gold:#BA8A3B;--sea:#08A7DD;--bg:#F5F4EC;--card:#fff;--ink:#193F35;--muted:#6B7A74;--line:#E4E1D0;--r:14px;--sh:0 1px 2px rgba(25,63,53,.06),0 6px 20px rgba(25,63,53,.07)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.4}
+button,input{font:inherit}
+header{background:linear-gradient(120deg,var(--deep) 0%,var(--forest) 70%,var(--vibrant) 150%);color:#fff;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:46px;height:46px;border-radius:12px;background:var(--sand);color:var(--deep);display:grid;place-items:center;font-weight:800}
+h1{font-size:22px;margin:0;font-weight:700}
+.sub{opacity:.85;font-size:13px;margin-top:2px}
+.clock{text-align:right}
+#clock{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.live{font-size:12px;opacity:.92;display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--vibrant);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(35,171,75,.7)}70%{box-shadow:0 0 0 10px rgba(35,171,75,0)}100%{box-shadow:0 0 0 0 rgba(35,171,75,0)}}
+main{padding:22px 28px;max-width:1500px;margin:0 auto;display:grid;gap:18px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px}
+.hero{display:grid;grid-template-columns:1.2fr 2fr;gap:20px;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--muted);font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hero h2{margin:6px 0 4px;font-size:24px}
+.hero p{margin:0;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{border-radius:12px;padding:14px;background:#F7F8F4;border:1px solid var(--line)}
+.kpi b{display:block;font-size:28px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--muted)}
+.kpi.i{background:var(--forest);color:#fff;border-color:transparent}.kpi.i span{color:#d9f1e4}
+.kpi.r{background:#E3F4FB;border-color:#BCE4F5;color:#0A6B8F}.kpi.r span{color:#0A6B8F}
+.kpi.l{background:#F5E9D2;border-color:#EBD3A6;color:#7A5418}.kpi.l span{color:#7A5418}
+.pill{padding:2px 8px;border-radius:99px;font-size:10px;background:var(--sand);color:var(--deep);letter-spacing:.04em}
+.pill.proj{background:#F5E9D2;color:#7A5418}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.monthnav{display:flex;gap:8px;align-items:center}
+.monthnav input[type=month]{border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff;color:var(--ink);font-weight:600}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:var(--forest)}
+.btn.primary{background:var(--forest);color:#fff;border-color:var(--forest)}
+.btn.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tools input[type=search],.addbar input[type=text]{border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:180px;background:#fff}
+label.chk{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:13px;cursor:pointer}
+.addbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.addbar[hidden]{display:none}
+.hint{color:var(--muted);font-size:12px}
+.legend{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px}
+.lg{padding:4px 10px;border-radius:6px;font-weight:600}
+.legend .note{color:var(--muted);font-weight:400;margin-left:6px}
+.focus-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.focus h3{margin:4px 0 0;font-size:18px}
+.grp{margin-top:12px}
+.grp h4{margin:0 0 6px;font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.06em}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:#F1F2EE}
 .chip.s-I{background:#E2F3EA;color:#0C5B43;border-color:#BFE3CD}
