@@ -188,7 +188,7 @@ html[dir=rtl] .legend .note{margin-left:0;margin-right:6px}
     <div class="logo">PB</div>
     <div>
       <h1 data-i18n="appTitle">Zone Office Rotation</h1>
-      <div class="sub" data-i18n="teamTitle">Applications Team · Principal Buyer</div>
+      <div class="sub" data-i18n="teamTitle">Applications Team</div>
     </div>
   </div>
   <div class="header-actions">
@@ -482,7 +482,8 @@ else if (mobileLayout.addListener) mobileLayout.addListener(renderGrid);
 
 /* ---------- auto-update: clock + midnight rollover ---------- */
 function tick(){
-  $('#clock').textContent = new Date().toLocaleTimeString(locale(), {
+  const clockLocale = state.language === 'ar' ? 'ar-SA-u-ca-gregory' : 'en-US';
+  $('#clock').textContent = new Date().toLocaleTimeString(clockLocale, {
     hour:'numeric', minute:'2-digit', second:'2-digit', hour12:true
   });
   const t = todayIso();
